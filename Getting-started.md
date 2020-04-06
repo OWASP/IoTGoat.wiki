@@ -6,7 +6,7 @@ Several methods exist to get started with hacking IoTGoat depending on your test
 
 Refer to OWASP's [Firmware Security Testing Methodology](https://github.com/scriptingxss/owasp-fstm/) for toolset recommendations and assistance with identifying embedded vulnerabilities. A live version of FSTM is also available on GitBook https://scriptingxss.gitbook.io/firmware-security-testing-methodology/.
    
-2. For dynamic web testing and binary runtime analysis, the quickest way to get started is downloading the [latest "IoTGoat-x86.vmdk" (VMware)](https://github.com/OWASP/IoTGoat/releases) and create a custom virtual machine using the IoTGoat disk image. Once launched, IoTGoat is configured to obtain an IP address via DHCP using the NAT interface by default. 
+2. For dynamic web testing and binary runtime analysis, the quickest way to get started is downloading the [latest "IoTGoat-x86.vmdk" (VMware)](https://github.com/OWASP/IoTGoat/releases) and create a custom virtual machine using the IoTGoat disk image. Select the following operating system details `Type: Linux` `Version: Linux 2.6 / 3.x / 4.x (32-bit)` and `Enable PAE/NX` in virtual machine settings. Both the `.vmdk` and `.vdi` have been tested in the latest VirtualBox release (April 2020) for Windows 10, Ubuntu 18.04 LTS, and MacOS Mojave. Once launched, IoTGoat is configured to obtain an IP address via DHCP using the NAT interface by default. 
 
 ```
 BusyBox v1.28.4 () built-in shell (ash)
