@@ -6,36 +6,13 @@ Several methods exist to get started with hacking IoTGoat depending on your test
 
 Refer to OWASP's [Firmware Security Testing Methodology](https://github.com/scriptingxss/owasp-fstm/) for toolset recommendations and assistance with identifying embedded vulnerabilities. A live version of FSTM is also available on GitBook https://scriptingxss.gitbook.io/firmware-security-testing-methodology/.
    
-2. For dynamic web testing and binary runtime analysis, the quickest way to get started is downloading the [latest "IoTGoat-x86.vmdk" (VMware)](https://github.com/OWASP/IoTGoat/releases) and create a custom virtual machine using the IoTGoat disk image. Select the following operating system details `Type: Linux` `Version: Linux 2.6 / 3.x / 4.x (32-bit)` and `Enable PAE/NX` in virtual machine settings. Both the `.vmdk` and `.vdi` have been tested in the latest VirtualBox release (April 2020) for Windows 10, Ubuntu 18.04 LTS, and MacOS Mojave. Once launched, IoTGoat is configured to obtain an IP address via DHCP using the NAT interface by default. 
+2. For dynamic web testing and binary runtime analysis, the quickest way to get started is downloading the [latest "IoTGoat-x86.vmdk"](https://github.com/OWASP/IoTGoat/releases) and create a custom virtual machine using the IoTGoat disk image. Once launched, IoTGoat is configured to obtain an IP address via DHCP using the NAT interface by default. The following demonstrates creating a custom virtual machine in VMWare Fusion. 
 
-```
-BusyBox v1.28.4 () built-in shell (ash)
+![](https://github.com/OWASP/IoTGoat/blob/master/images/IoTGoat_vm.gif)
 
-                                                           .--,\\\__
- ██████╗ ██╗    ██╗ █████╗ ███████╗██████╗                  `-.    a`-.__
-██╔═══██╗██║    ██║██╔══██╗██╔════╝██╔══██╗                   |         ')
-██║   ██║██║ █╗ ██║███████║███████╗██████╔╝                  / \ _.-'-,`;
-██║   ██║██║███╗██║██╔══██║╚════██║██╔═══╝                  /     |   { /
-╚██████╔╝╚███╔███╔╝██║  ██║███████║██║                      /     |   { /
- ╚═════╝  ╚══╝╚══╝ ╚═╝  ╚═╝╚══════╝╚═╝            ..-"``~"-'      ;    )
-                                           ╦┌─┐╔╦╗╔═╗┌─┐┌─┐┌┬┐   ;'    `
-                                           ║│ │ ║ ║ ╦│ │├─┤ │   ;'    `
-                                           ╩└─┘ ╩ ╚═╝└─┘┴ ┴ ┴  ;'    `
- ------------------------------------------------------------ ;'
- GitHub: https://github.com/OWASP/IoTGoat
- ------------------------------------------------------------
-root@IoTGoat:~# ifconfig br-lan
-br-lan    Link encap:Ethernet  HWaddr 00:0C:29:00:AC:E7
-          inet addr:172.16.100.213  Bcast:172.16.100.255  Mask:255.255.255.0
-          inet6 addr: fe80::20c:29ff:fe00:ace7/64 Scope:Link
-          UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
-          RX packets:470 errors:0 dropped:0 overruns:0 frame:0
-          TX packets:589 errors:0 dropped:0 overruns:0 carrier:0
-          collisions:0 txqueuelen:1000
-          RX bytes:48798 (47.6 KiB)  TX bytes:186562 (182.1 KiB)
+VirtualBox users must select the following operating system details `Type: Linux` `Version: Linux 2.6 / 3.x / 4.x (32-bit)` and `Enable PAE/NX` (See image below) in virtual machine settings. Both the `.vmdk` and `.vdi` have been tested in the latest VirtualBox release (April 2020) for Windows 10, Ubuntu 18.04 LTS, and MacOS Mojave. 
 
-root@IoTGoat:~#
-```
+![](https://github.com/OWASP/IoTGoat/blob/master/images/macos_vbox_enablepaenx.png)
 
 Refer to OWASP's [Web Security Testing Guide](https://github.com/OWASP/wstg/tree/master/document) and [ASVS](https://github.com/OWASP/ASVS) projects for additional guidance on identifying web application vulnerabilities.
 
