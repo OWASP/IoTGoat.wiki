@@ -100,9 +100,10 @@ iotgoatuser@IoTGoat:~$
 7. SUCCESS! With the current level of access, attempt to escalate privileges to the `root` user.
  
 ## No 2: Insecure Network Services:
-To find the many vulnerable network services, perform port scans targeting IoTGoat's IP address. Common tools are `nmap` and `massscan`. Using `nmap`, try the following:
+To find the many vulnerable network services, perform port scans targeting IoTGoat's IP address. Common tools are `nmap` and `masscan`. Using `nmap`, try the following:
 * `nmap -p- -sT <IoTGoat_IP>` 
 The `-p-` flag scans all 65535 ports and the `-sT` flag specifies TCP. A list of open ports should be provided such as the following (non-exhaustive). 
+> **Note: Don't forget to scan UDP services!**
 
 ```
 PORT      STATE SERVICE
@@ -140,7 +141,61 @@ SF:/H1>The\x20HTTP\x20Method\x20is\x20not\x20implemented\x20by\x20this\x20
 SF:server\.</BODY></HTML>\r\n");
 MAC Address: 00:0C:29:00:AC:E7
 ```
-Analyze the service detection response details and note information such as the service version (`MiniUPnP 2.1`), server version (`OpenWrt 18.06.2`), as well as the error code details. Proceed with interrogating each listening services with aggressive scripts that aid in vulnerability identification based on service versioning. Try searching for appropriate `nmap scripts` in Kali Linux under `/usr/share/nmap/scripts` directory.    
+Analyze the service detection response details and note information such as the service version (`MiniUPnP 2.1`), server version (`OpenWrt 18.06.2`), as well as the error code details. Proceed with interrogating each listening services with aggressive scripts that aid in vulnerability identification based on service versioning. Try searching for appropriate `nmap scripts` in Kali Linux under `/usr/share/nmap/scripts` directory. A `upnp` example using `broadcast-upnp-info` script is shown below. 
+```
+nmap -sV --script=broadcast-upnp-info 172.16.100.213
+Starting Nmap 7.80 ( https://nmap.org ) at 2020-05-04 23:39 EDT
+Pre-scan script results:
+| broadcast-upnp-info: 
+|   239.255.255.250
+|       Server: OpenWRT/18.06.2 UPnP/1.1 MiniUPnPd/2.1
+|       Location: http://192.168.50.143:5000/rootDesc.xml
+|         Webserver: OpenWRT/18.06.2 UPnP/1.1 MiniUPnPd/2.1
+|         Name: OpenWRT router
+|         Manufacturer: OpenWRT
+|         Model Descr: OpenWRT router
+|         Model Name: OpenWRT router
+|         Model Version: 1
+|         Name: WANDevice
+|         Manufacturer: MiniUPnP
+|         Model Descr: WAN Device
+|         Model Name: WAN Device
+|         Model Version: 20190130
+|         Name: WANConnectionDevice
+|         Manufacturer: MiniUPnP
+|         Model Descr: MiniUPnP daemon
+|         Model Name: MiniUPnPd
+|_        Model Version: 20190130
+[SNIP]
+Nmap scan report for IoTGoat (192.168.50.143)
+Host is up (0.00045s latency).
+Not shown: 995 closed ports
+PORT     STATE SERVICE  VERSION
+22/tcp   open  ssh      Dropbear sshd (protocol 2.0)
+53/tcp   open  domain   dnsmasq 2.73
+80/tcp   open  http     LuCI Lua http config
+443/tcp  open  ssl/http LuCI Lua http config
+5000/tcp open  upnp     MiniUPnP 2.1 (UPnP 1.1)
+| fingerprint-strings: 
+|   FourOhFourRequest, GetRequest: 
+|     HTTP/1.0 404 Not Found
+|     Content-Type: text/html
+|     Connection: close
+|     Content-Length: 134
+|     Server: OpenWRT/18.06.2 UPnP/1.1 MiniUPnPd/2.1
+|     Ext:
+|     <HTML><HEAD><TITLE>404 Not Found</TITLE></HEAD><BODY><H1>Not Found</H1>The requested URL was not found on this server.</BODY></HTML>
+|   GenericLines: 
+|     501 Not Implemented
+|     Content-Type: text/html
+|     Connection: close
+|     Content-Length: 149
+|     Server: OpenWRT/18.06.2 UPnP/1.1 MiniUPnPd/2.1
+|     Ext:
+|     <HTML><HEAD><TITLE>501 Not Implemented</TITLE></HEAD><BODY><H1>Not Implemented</H1>The HTTP Method is not implemented by this server.</BODY></HTML>
+|   HTTPOptions: 
+[SNIP] 
+```
 
 ## No 3: Insecure Ecosystem Interfaces:
 "secret" developer diagnostics page
@@ -148,6 +203,7 @@ Analyze the service detection response details and note information such as the 
 Persistent backdoor daemon configured to run during start up.
 
 ## No 4: Lack of Secure Update Mechanism:
+
 
 ## No 5: Use of Insecure or Outdated Components:
 
