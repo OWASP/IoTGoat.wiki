@@ -1,13 +1,13 @@
 # Table of Contents
-1. [Hardcoded user credentials compiled into firmware](#No1:Hardcodedusercredentialscompiledintofirmware.)
-2. [Insecure Network Services](#No3:InsecureEcosystemInterfaces:)
-3. [Insecure Ecosystem Interfaces](#No3:InsecureEcosystemInterfaces:)
-4. [Lack of Secure Update Mechanism:](#No4:LackofSecureUpdateMechanism:)
-5. [Use of Insecure or Outdated Components:](#No5:UseofInsecureorOutdatedComponents:)
-6. [Insufficient Privacy Protection:](#No6:InsufficientPrivacyProtection:)
-7. [Insecure Data Transfer and Storage:](#No7:InsecureDataTransferandStorage:)
-8. [Lack of Device Management:](#No8:LackofDeviceManagement:)
-9. [Insecure Default Settings:](#No9:InsecureDefaultSettings:)
+1. [Hardcoded user credentials compiled into firmware](#no-1-hardcoded-user-credentials-compiled-into-firmware)
+2. [Insecure Network Services](#no-2-insecure-network-services)
+3. [Insecure Ecosystem Interfaces](#no-3-insecure-ecosystem-interfaces)
+4. [Lack of Secure Update Mechanism:](#no-4-lack-of-secure-update-mechanism)
+5. [Use of Insecure or Outdated Components:](#no-5-use-of-insecure-or-outdated-components)
+6. [Insufficient Privacy Protection:](#no-6-insufficient-privacy-protection)
+7. [Insecure Data Transfer and Storage:](#no-7-insecure-data-transfer-and-storage)
+8. [Lack of Device Management:](#no-8-lack-of-device-management)
+9. [Insecure Default Settings:](#no-9-insecure-default-settings)
 
 ***
 
