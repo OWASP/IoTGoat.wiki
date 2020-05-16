@@ -1,3 +1,17 @@
+# Table of Contents
+1. [Hardcoded user credentials compiled into firmware](#No1:Hardcodedusercredentialscompiledintofirmware.)
+2. [Insecure Network Services](#No3:InsecureEcosystemInterfaces:)
+3. [Insecure Ecosystem Interfaces](#No3:InsecureEcosystemInterfaces:)
+4. [Lack of Secure Update Mechanism:](#No4:LackofSecureUpdateMechanism:)
+5. [Use of Insecure or Outdated Components:](#No5:UseofInsecureorOutdatedComponents:)
+6. [Insufficient Privacy Protection:](#No6:InsufficientPrivacyProtection:)
+7. [Insecure Data Transfer and Storage:](#No7:InsecureDataTransferandStorage:)
+8. [Lack of Device Management:](#No8:LackofDeviceManagement:)
+9. [Insecure Default Settings:](#No9:InsecureDefaultSettings:)
+
+***
+
+
 ## No 1: Hardcoded user credentials compiled into firmware.
 v1.0 release contains two hardcoded users with passwords compiled into firmware images. Use the following steps to identify these sets of credentials. 
 
@@ -198,7 +212,7 @@ PORT     STATE SERVICE  VERSION
 ```
 
 ## No 3: Insecure Ecosystem Interfaces:
-**A "secret" developer diagnostics page**
+### **A "secret" developer diagnostics page**
 1. Navigate to IoTGoat's web page using the IP address. (e.g. https://172.16.100.213/cgi-bin/luci/)
 2. Use a web proxy tool such as OWASP ZAP or Burp Suite to analyze HTTP communication. Ensure your browser is configured properly to enable traffic interception from your proxy tool of choice (See this [link](https://portswigger.net/support/configuring-your-browser-to-work-with-burp)).
 3. Attempt to discover content using directory traversal and forced browsing attacks unauthenticated. 
@@ -248,7 +262,7 @@ end
 We can see we are greeted with a nice "Secret Developer Diagnostics Page" that runs commands as root. Using this page, try gaining a shell on the device. 
  
 
-**Persistent backdoor daemon configured to run during start up.**
+### **Persistent backdoor daemon configured to run during start up.**
 1. Based on the TCP port scan results from initial probing (listed below), we can tell a number of services are listening for connections. 
 ```
 PORT     STATE SERVICE
