@@ -70,7 +70,7 @@ Hydra (https://github.com/vanhauser-thc/thc-hydra) starting at 2020-04-24 19:02:
 1 of 1 target successfully completed, 1 valid password found
 Hydra (https://github.com/vanhauser-thc/thc-hydra) finished at 2020-04-24 19:02:11
 ```
-6. The password is found from both tools. Try logging in via SSH.
+6. The password of `7ujMko0vizxv` is found using both tools. Try logging in with the newly discovered password via SSH.
 ```
 root@kali:~# ssh iotgoatuser@172.16.100.213
 he authenticity of host '172.16.100.213 (172.16.100.213)' can't be established.
@@ -198,9 +198,73 @@ PORT     STATE SERVICE  VERSION
 ```
 
 ## No 3: Insecure Ecosystem Interfaces:
-"secret" developer diagnostics page
+**A "secret" developer diagnostics page**
+1. Navigate to IoTGoat's web page using the IP address. (e.g. https://172.16.100.213/cgi-bin/luci/)
+2. Use a web proxy tool such as OWASP ZAP or Burp Suite to analyze HTTP communication. Ensure your browser is configured properly to enable traffic interception from your proxy tool of choice (See this [link](https://portswigger.net/support/configuring-your-browser-to-work-with-burp)).
+3. Attempt to discover content using directory traversal and forced browsing attacks unauthenticated. 
+4. If the secret diagnostics page is not found, login to the web interface using the root password (`iotgoathardcodedpassword`).
+5. With an authenticated session, perform discovery used in step #3. You may notice that you are not finding useful results for a number of reasons. Perhaps scans are overloading IoTGoat with requests which is a differentiator when attacking IoT applications vs web applications. Although, the main reason is due to the page being "hidden" and not linked anywhere within web pages. The benefit of attacking embedded web applications is using its firmware and analyzing its web root to find accessible pages.    
+6. Download the latest IoTGoat firmware release and extract its filesystem using binwalk.
+```
+# binwalk -e IoTGoat-raspberry-pi2.img
+DECIMAL       HEXADECIMAL     DESCRIPTION
+--------------------------------------------------------------------------------
+4253711       0x40E80F        Copyright string: "copyright does *not* cover user programs that use kernel"
+4253946       0x40E8FA        Copyright string: "copyrighted by the Free Software"
+[SNIP]
+14120994      0xD77822        Unix path: /etc/modprobe.d/raspi-blacklist.conf can
+14137455      0xD7B86F        Unix path: /dev/input/event* device, all decoding is done by the kernel - LIRC is
+14156211      0xD801B3        Unix path: /lib/systemd/system/hciuart.service
+29360128      0x1C00000       Squashfs filesystem, little endian, version 4.0, compression:xz, size: 3946402 bytes, 1333 inodes, blocksize: 262144 bytes, created: 2019-01-30 12:21:02
+``` 
 
-Persistent backdoor daemon configured to run during start up.
+7. Find the web root that serves pages for IoTGoat. At first, you may be tempted to look into the `www` folder and find static files for LuCI and and a redirect to `/cgi-bin/luci` which is the default CGI gateway for LuCI. Dig a bit further into the web server's config file at `/etc/config/uhttpd` and find what `/cgi-bin/luci` actually does. You should find the following `list lua_prefix         "/cgi-bin/luci=/usr/lib/lua/luci/sgi/uhttpd.lua"`. Files appear to be served from `/usr/lib/lua/luci/` in a model view controller (MVC) structure. For this exercise, we are most interested in pages we can "view" but contents in the `controller` directory are important to review. The `view` directory should contain the following:
+```
+# ls _IoTGoat-raspberry-pi2.img.extracted/squashfs-root/usr/lib/lua/luci/view/
+admin_network  admin_system  cbi            error404.htm  firewall    header.htm   iotgoat      themes
+admin_status   admin_uci     csrftoken.htm  error500.htm  footer.htm  indexer.htm  sysauth.htm  upnp_status.htm
+```  
+8. Analyze each page in the `view` directory. Perhaps the `iotgoat` folder is a good choice to start with.
+```
+# ls usr/lib/lua/luci/view/iotgoat/
+camera.htm  cmd.htm  door.htm
+```
+9. We can see `camera.htm`  `cmd.htm` and `door.htm`. Try directly accessing these pages in the web UI of IoTGoat such as `https://<IoTGoat_IP>/cgi-bin/luci/iotgoat/cmd.htm` or `https://<IoTGoat_IP>/cgi-bin/luci/admin/iotgoat/cmd.htm`. Both return a `404 Not Found` and is not what we want. 
+10. We mentioned the `controller` directory is important. Let's have a look at the `iotgoat.lua` controller in `usr/lib/lua/luci/controller/iotgoat/iotgoat.lua`. We notice an index that calls files from the `view` directory under the `admin` page and names for each page such as `cmdinject`. 
+```
+function index()
+    entry({"admin", "iotgoat"}, firstchild(), "IoTGoat", 60).dependent=false
+    entry({"admin", "iotgoat", "cmdinject"}, template("iotgoat/cmd"), "", 1)
+    entry({"admin", "iotgoat", "cam"}, template("iotgoat/camera"), "Camera", 2)
+    entry({"admin", "iotgoat", "door"}, template("iotgoat/door"), "Doorlock", 3)
+    entry({"admin", "iotgoat", "webcmd"}, call("webcmd"))
+end
+```
+11. This looks like a red flag based off of its name. Try and access the `cmdinject` page directly using `https://<IoTGoat_IP>/cgi-bin/luci/admin/iotgoat/cmdinject`. 
+> Note: Authentication to the web UI is required.
+
+![](https://github.com/OWASP/IoTGoat/blob/master/images/IoTGoat_cmd.png)
+
+We can see we are greeted with a nice "Secret Developer Diagnostics Page" that runs commands as root. Using this page, try gaining a shell on the device. 
+ 
+
+**Persistent backdoor daemon configured to run during start up.**
+1. Based on the TCP port scan results from initial probing (listed below), we can tell a number of services are listening for connections. 
+```
+PORT     STATE SERVICE
+22/tcp   open  ssh
+53/tcp   open  domain
+80/tcp   open  http
+443/tcp  open  https
+5515/tcp open  unknown
+```
+2. Many listening ports are using commonly used services although, there is a service that is listed as "unknown". Try and connect to this port and analyze the response. The following command uses `netcat` to connect to port `5515` and displays the response output. 
+```
+$ nc -nv <IoTGoat_IP> 5515
+Connection to 172.16.100.213 port 5515 [tcp/*] succeeded!
+[***]Successfully Connected to IoTGoat's Backdoor[***]
+```  
+3. Try issuing commands and attempt to gain a full interactive shell. 
 
 ## No 4: Lack of Secure Update Mechanism:
 
