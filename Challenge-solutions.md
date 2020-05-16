@@ -2,6 +2,11 @@
 1. [Hardcoded user credentials compiled into firmware](#no-1-hardcoded-user-credentials-compiled-into-firmware)
 2. [Insecure Network Services](#no-2-insecure-network-services)
 3. [Insecure Ecosystem Interfaces](#no-3-insecure-ecosystem-interfaces)
+   1. [A "secret" developer diagnostics page](#a-secret-developer-diagnostics-page)
+   2. [Persistent backdoor daemon configured to run during start up](#persistent-backdoor-daemon-configured-to-run-during-start-up)
+   3. [XSS #1](#xss-1)
+   4. [XSS #2](#xss-2)
+   5. [XSS #3](#xss-3)
 4. [Lack of Secure Update Mechanism:](#no-4-lack-of-secure-update-mechanism)
 5. [Use of Insecure or Outdated Components:](#no-5-use-of-insecure-or-outdated-components)
 6. [Insufficient Privacy Protection:](#no-6-insufficient-privacy-protection)
@@ -280,6 +285,20 @@ Connection to 172.16.100.213 port 5515 [tcp/*] succeeded!
 ```  
 3. Try issuing commands and attempt to gain a full interactive shell. 
 
+### **XSS #1**
+1. Login to IoTGoat's web UI
+2. Navigate to the `Network` menu and select `Firewall`
+3. Select the `Traffic Rules` tab
+> The URL endpoint should be `https://<IoTGoat_IP>/cgi-bin/luci/admin/network/firewall/rules`.
+4. Create a `New forward rule` with the `Name` parameter as arbitrary an JavaScript XSS payload. Try a basic payload first such as `<script>alert("My first XSS");</script>`. You should be greeted with a nice alert message as shown in the following image.   
+![XSS #1](https://github.com/OWASP/IoTGoat/blob/master/images/IoTGoat_xssrules.png)
+
+A vanilla XSS works nicely due to lack of sanitization and output encoding. Subsequent XSS vulnerabilities follow the same pattern in the port forwarding and wireless SSID pages. Try more advanced XSS payloads that can do more damage. Hook a victims browser with the [Browser Exploitation Framework (BeEF)](https://beefproject.com/).  
+### **XSS #2**
+`https://<IoTGoat_IP>/cgi-bin/luci/admin/network/firewall/forwards`
+
+### **XSS #3**
+`https://<IoTGoat_IP>/cgi-bin/luci/admin/network/wireless`
 ## No 4: Lack of Secure Update Mechanism:
 
 
