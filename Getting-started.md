@@ -75,4 +75,4 @@ root@IoTGoat:/#
 ```
 4. Use the `IoTGoat-raspberry-pi2-sysupgrade.img` firmware to flash on a Raspberry Pi 2 (BRCM2708 & BRCM2709). 
 
-Additional guidance and exercise walkthroughs will be posted when available. We welcome all contributions from volunteers. 
+Additional guidance and exercise walkthroughs will be posted when available. See the [Challenge solutions](https://github.com/OWASP/IoTGoat/wiki/Challenge-solutions) page for more details.
