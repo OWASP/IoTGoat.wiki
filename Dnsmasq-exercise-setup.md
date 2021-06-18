@@ -125,7 +125,7 @@ Setting network configs back to default
 
 ## Launching the attack
 
-Instructions to execute the PoC attack are provided in [Google's security research repository](https://github.com/google/security-research-pocs/blob/master/vulnerabilities/dnsmasq). Refer to `CVE-2017-14993-instructions.txt` and `CVE-2017-14993.py` for this exercise. For simplicity, download the raw Python script (`CVE-2017-14493.py`) via `wget`, and execute it to send the payload targeting IoTGoat's statically configured IPv6 address at port 547 as shown below. 
+Instructions to execute the PoC attack are provided in [Google's security research repository](https://github.com/google/security-research-pocs/blob/master/vulnerabilities/dnsmasq). Refer to `CVE-2017-14493-instructions.txt` and `CVE-2017-14493.py` for this exercise. For simplicity, download the raw Python script (`CVE-2017-14493.py`) via `wget`, and execute it to send the payload targeting IoTGoat's statically configured IPv6 address at port 547 as shown below. 
 
 ```
 $ wget https://raw.githubusercontent.com/google/security-research-pocs/master/vulnerabilities/dnsmasq/CVE-2017-14493.py
